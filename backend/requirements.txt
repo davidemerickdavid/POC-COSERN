@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+pandas
+dbfread
+geopandas
+psycopg2-binary
+sqlalchemy

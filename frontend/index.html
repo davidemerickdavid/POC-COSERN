@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard Executivo</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <h1>Dashboard Executivo</h1>
+  <canvas id="chart"></canvas>
+
+  <script>
+    fetch('/api/dashboard/resumo')
+      .then(r => r.json())
+      .then(d => {
+        new Chart(document.getElementById('chart'), {
+          type: 'bar',
+          data: {
+            labels: ['Pontos','Lâmpadas','Municípios'],
+            datasets: [{ data: [d.pontos, d.lampadas, d.municipios] }]
+          }
+        });
+      });
+  </script>
+</body>
+</html>
